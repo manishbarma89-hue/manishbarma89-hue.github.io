@@ -279,9 +279,31 @@ nav {
               color .5s;
 }
 
+/* Project-specific colors */
+
+.project:nth-child(1) .project-title {
+  color: #C8753D;
+}
+
+.project:nth-child(2) .project-title {
+  color: #304D80;
+}
+
+/* Subtle hover animation */
+
+.project:nth-child(1):hover .project-title {
+  color: #E9945B;
+  text-shadow: 0 0 35px rgba(200,117,61,.25);
+}
+
+.project:nth-child(2):hover .project-title {
+  color: #5276B0;
+  text-shadow: 0 0 35px rgba(48,77,128,.35);
+}
+
 .project:hover .project-title {
   transform: translateX(12px);
-  color: #fff;
+}
 }
 
 .project-title.small {
