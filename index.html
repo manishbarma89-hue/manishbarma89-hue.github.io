@@ -4,1377 +4,929 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Manish Barma | Video Editor</title>
-
-<meta name="description" content="Manish Barma is a Kathmandu-based video editor focused on cinematic storytelling, color grading, pacing, sound design and motion graphics.">
-<meta name="theme-color" content="#0B1019">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Manish Barma | Video Editor">
-<meta property="og:description" content="Cinematic editing, visual storytelling and thoughtful post-production from Kathmandu, Nepal.">
-<meta property="og:url" content="https://manishbarma89-hue.github.io/">
-<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#101116">
+<meta name="description" content="Manish Barma — Video Editor based in Kathmandu, Nepal.">
+<title>Manish Barma — Video Editor</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #0B1019;
-    --bg-secondary: #171D28;
-    --bg-deep: #070B12;
-    --surface: #141B26;
-    --text: #E9E0CB;
-    --text-muted: #A6ADBB;
-    --accent: #7D9BCB;
-    --accent-soft: #405779;
-    --border: rgba(233,224,203,.13);
-    --cream: #E9E0CB;
+  --bg:#101116;
+  --panel:#191b22;
+  --ink:#f2eee7;
+  --muted:#a6a5a1;
+  --line:rgba(242,238,231,.15);
+  --lime:#d6f36a;
+  --orange:#ff9b7f;
 }
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    background: var(--bg);
-}
-
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-    background:
-        radial-gradient(ellipse at 12% 18%, rgba(39,64,103,.25), transparent 38%),
-        radial-gradient(ellipse at 88% 38%, rgba(48,59,79,.2), transparent 40%),
-        linear-gradient(135deg, var(--bg), var(--bg-secondary) 55%, var(--bg-deep));
-    background-attachment: fixed;
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-    overflow-x: hidden;
-    min-height: 100vh;
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Manrope,Arial,sans-serif;
 }
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: .12;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-}
-
-button, a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-::selection {
-    color: var(--bg);
-    background: var(--text);
-}
-
-#particles {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-}
-
-.particle {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    border-radius: 50%;
-    background: rgba(233,224,203,.5);
-    animation: floatParticle linear infinite;
-}
-
-@keyframes floatParticle {
-    from { transform: translateY(105vh); opacity: 0; }
-    10% { opacity: .65; }
-    90% { opacity: .35; }
-    to { transform: translateY(-10vh); opacity: 0; }
-}
-
-.ambient {
-    position: fixed;
-    width: 40vw;
-    height: 40vw;
-    border-radius: 50%;
-    filter: blur(110px);
-    opacity: .12;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.ambient-one {
-    background: #29466F;
-    top: -18vw;
-    left: -15vw;
-}
-
-.ambient-two {
-    background: #37445C;
-    bottom: -20vw;
-    right: -15vw;
-}
-
-main, nav, footer, .intro-screen {
-    position: relative;
-    z-index: 1;
-}
-
-.container {
-    width: min(1120px, calc(100% - 48px));
-    margin-inline: auto;
-}
-
-nav {
-    width: min(1200px, calc(100% - 48px));
-    margin: auto;
-    height: 90px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-}
-
-.nav-logo {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -.8px;
-}
-
-.nav-logo span {
-    color: var(--accent);
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.nav-links a {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-muted);
-    transition: color .25s ease;
-    position: relative;
-}
-
-.nav-links a::after {
-    content: "";
-    position: absolute;
-    bottom: -7px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: var(--accent);
-    transition: width .25s ease;
-}
-
-.nav-links a:hover {
-    color: var(--text);
-}
-
-.nav-links a:hover::after {
-    width: 100%;
-}
-
-.menu-toggle {
-    display: none;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text);
-    padding: 8px 12px;
-    cursor: pointer;
-}
-
-.hero {
-    min-height: 650px;
-    display: flex;
-    align-items: center;
-    padding: 110px 0 125px;
-    position: relative;
-}
-
-.hero-content {
-    max-width: 900px;
-}
-
+body.locked {overflow:hidden}
+a {color:inherit;text-decoration:none}
+button {font:inherit}
+.wrap {width:min(1180px,calc(100% - 48px));margin:auto}
 .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-bottom: 30px;
+  font:11px "DM Mono",monospace;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--lime);
+}
+.topbar {
+  height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+}
+.brand {font-size:15px;font-weight:800;letter-spacing:-.06em}
+.brand span {color:var(--lime)}
+.nav {display:flex;gap:30px;font-size:12px;color:var(--muted);align-items:center}
+.nav a:hover {color:var(--lime)}
+.nav .contact-link {
+  border:1px solid var(--line);
+  padding:10px 15px;
+  border-radius:30px;
+  color:var(--ink);
 }
 
-.eyebrow::before {
-    content: "";
-    width: 30px;
-    height: 1px;
-    background: var(--accent);
+/* HERO */
+.hero {
+  min-height:650px;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;
+  gap:50px;
+  padding:85px 0;
+}
+h1 {
+  font-size:clamp(65px,9.5vw,125px);
+  line-height:.91;
+  letter-spacing:-.095em;
+  margin:24px 0 28px;
+}
+h1 .serif {
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+  font-weight:500;
+  color:var(--lime);
+}
+.hero-desc {
+  max-width:470px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+}
+.hero-actions {
+  display:flex;
+  gap:22px;
+  align-items:center;
+  margin-top:34px;
+}
+.pill {
+  display:inline-flex;
+  gap:12px;
+  background:var(--lime);
+  color:#14160e;
+  padding:14px 20px;
+  border-radius:40px;
+  font-size:12px;
+  font-weight:800;
+  transition:.2s;
+}
+.pill:hover {transform:translateY(-3px)}
+.text-link {
+  font-size:12px;
+  color:var(--muted);
+  border-bottom:1px solid var(--muted);
+  padding-bottom:5px;
+}
+.hero-art {
+  min-height:400px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+.orbit {
+  width:min(390px,100%);
+  aspect-ratio:1;
+  border:1px solid rgba(214,243,106,.3);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  position:relative;
+  transform:rotate(-13deg);
+}
+.orbit:before,.orbit:after {
+  content:"";
+  position:absolute;
+  inset:11%;
+  border:1px solid var(--line);
+  border-radius:50%;
+}
+.orbit:after {inset:23%;border-color:rgba(255,155,127,.4)}
+.orbit-core {
+  width:42%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:var(--orange);
+  color:#171116;
+  display:grid;
+  place-items:center;
+  font-size:60px;
+  font-weight:800;
+  letter-spacing:-.1em;
+  transform:rotate(13deg);
+}
+.orbit-label {
+  position:absolute;
+  font:10px "DM Mono",monospace;
+  color:var(--muted);
+}
+.orbit-label.one {top:9%;left:5%}
+.orbit-label.two {bottom:12%;right:1%;color:var(--lime)}
+.availability {
+  position:absolute;
+  bottom:0;
+  left:0;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--muted);
+  font:10px "DM Mono",monospace;
+}
+.dot {
+  width:7px;height:7px;border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 12px var(--lime);
 }
 
-.hero h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(58px, 10vw, 128px);
-    line-height: .91;
-    letter-spacing: -.075em;
-    font-weight: 600;
-    max-width: 1000px;
+/* MARQUEE */
+.marquee {
+  overflow:hidden;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:17px 0;
+  color:var(--muted);
+  font:11px "DM Mono",monospace;
+  letter-spacing:.16em;
+  white-space:nowrap;
+}
+.marquee-track {display:inline-block;animation:drift 28s linear infinite}
+.marquee b {color:var(--lime);padding:0 25px}
+@keyframes drift {to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section {padding:105px 0}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:42px;
+}
+.section-head h2 {
+  font-size:clamp(38px,5vw,62px);
+  line-height:1;
+  letter-spacing:-.075em;
+  margin:14px 0 0;
+}
+.section-note {
+  max-width:300px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
 }
 
-.hero h1 span {
-    display: block;
-    color: var(--text);
+/* ALBUMS */
+.album-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
 }
-
-.hero h1 .outline {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(233,224,203,.7);
+.album {
+  min-height:410px;
+  padding:30px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+  text-align:left;
+  color:var(--ink);
+  transition:.25s;
 }
-
-.hero-description {
-    margin-top: 35px;
-    max-width: 520px;
-    font-size: 15px;
-    color: var(--text-muted);
-    line-height: 1.9;
+.album:hover {
+  transform:translateY(-6px);
+  border-color:var(--lime);
 }
-
-.hero-bottom {
-    margin-top: 42px;
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    flex-wrap: wrap;
+.album-top,.album-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+  z-index:1;
 }
-
-.button-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 14px 20px;
-    border: 1px solid var(--text);
-    color: var(--bg);
-    background: var(--text);
-    font-size: 11px;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    transition: background .25s ease, color .25s ease, border-color .25s ease;
+.album-index,.album-count {
+  font:10px "DM Mono",monospace;
+  color:var(--muted);
+  letter-spacing:.12em;
 }
-
-.button-primary:hover {
-    color: var(--text);
-    background: transparent;
-    border-color: var(--accent);
+.album-arrow {
+  width:42px;height:42px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  transition:.2s;
 }
-
-.button-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--text-muted);
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: color .25s ease;
+.album:hover .album-arrow {
+  background:var(--lime);
+  color:#111;
+  transform:rotate(45deg);
 }
-
-.button-secondary:hover {
-    color: var(--text);
+.album-word {
+  font-size:clamp(60px,10vw,125px);
+  font-weight:800;
+  letter-spacing:-.105em;
+  line-height:.85;
+  position:relative;
+  z-index:1;
 }
-
-.scroll-indicator {
-    position: absolute;
-    bottom: 35px;
-    right: 0;
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 9px;
+.album-word.five {
+  font-size:clamp(58px,8vw,105px);
+  letter-spacing:-.09em;
 }
-
-.scroll-line {
-    height: 1px;
-    width: 42px;
-    background: var(--accent);
+.album-sub {
+  margin-top:17px;
+  font:10px "DM Mono",monospace;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
 }
-
-.section {
-    padding: 110px 0;
-    border-top: 1px solid var(--border);
+.album.lvd {
+  background:linear-gradient(145deg,#20262b,#17191f 65%);
 }
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 30px;
-    margin-bottom: 55px;
+.album.five10 {
+  background:linear-gradient(145deg,#30221f,#19191d 70%);
 }
-
-.section-number {
-    color: var(--accent);
-    letter-spacing: 2px;
-    font-size: 11px;
-    margin-bottom: 12px;
+.album.lvd:after {
+  content:"L";
+  position:absolute;
+  right:-22px;
+  bottom:-100px;
+  font-size:390px;
+  font-weight:800;
+  color:rgba(214,243,106,.035);
 }
-
-.section-heading h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(36px, 6vw, 68px);
-    font-weight: 500;
-    letter-spacing: -.06em;
-    line-height: 1;
+.album.five10:after {
+  content:"5";
+  position:absolute;
+  right:-5px;
+  bottom:-115px;
+  font-size:410px;
+  font-weight:800;
+  color:rgba(255,155,127,.055);
 }
+.album.lvd .album-word {color:var(--lime)}
+.album.five10 .album-word {color:var(--orange)}
 
-.section-heading p {
-    color: var(--text-muted);
-    max-width: 300px;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
+/* ABOUT */
 .about-grid {
-    display: grid;
-    grid-template-columns: 1.15fr .85fr;
-    gap: 80px;
-    align-items: start;
+  display:grid;
+  grid-template-columns:.7fr 1.3fr;
+  gap:80px;
+  border-top:1px solid var(--line);
+  padding-top:34px;
 }
-
+.about-big {
+  font-size:clamp(32px,4vw,49px);
+  line-height:1.18;
+  letter-spacing:-.06em;
+  margin:0;
+}
+.about-big em {
+  font-family:"Playfair Display",serif;
+  color:var(--lime);
+}
 .about-copy {
-    font-size: clamp(19px, 2.5vw, 27px);
-    line-height: 1.65;
-    letter-spacing: -.6px;
+  color:var(--muted);
+  line-height:1.9;
+  font-size:13px;
+  max-width:620px;
+  margin-top:25px;
 }
 
-.about-copy strong {
-    font-weight: 500;
-    color: var(--text);
+/* SKILLS */
+.skills {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
 }
-
-.about-copy .muted {
-    color: var(--text-muted);
+.skill {
+  padding:25px 22px;
+  min-height:130px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
 }
+.skill-num {color:var(--lime);font:10px "DM Mono",monospace}
+.skill h3 {font-size:16px;margin:22px 0 7px}
+.skill p {color:var(--muted);font-size:11px;margin:0;line-height:1.6}
 
-.about-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    border-top: 1px solid var(--border);
+/* CONTACT */
+.contact {
+  background:var(--lime);
+  color:#14160e;
+  padding:75px 0;
 }
-
-.detail-item {
-    padding: 22px 12px 22px 0;
-    border-bottom: 1px solid var(--border);
+.contact .eyebrow {color:#414d20}
+.contact-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
 }
-
-.detail-label {
-    display: block;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-muted);
-    font-size: 9px;
-    margin-bottom: 8px;
+.contact h2 {
+  font-size:clamp(48px,8vw,100px);
+  line-height:.9;
+  letter-spacing:-.09em;
+  margin:18px 0 0;
 }
-
-.detail-value {
-    font-size: 13px;
-    color: var(--text);
+.contact h2 em {font-family:"Playfair Display",serif;font-weight:500}
+.contact-button {
+  display:inline-flex;
+  border:1px solid rgba(20,22,14,.5);
+  padding:15px 20px;
+  border-radius:40px;
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
 }
-
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 36px;
-}
-
-.project-card {
-    min-width: 0;
-}
-
-.project-media {
-    width: 100%;
-    position: relative;
-    background: #05080E;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    aspect-ratio: 16 / 10;
-}
-
-.project-play-card {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    cursor: pointer;
-    background:
-        radial-gradient(ellipse at 50% 50%, rgba(41,60,88,.22), transparent 65%),
-        linear-gradient(145deg, #0D1420, #05080E 70%);
-    display: grid;
-    place-items: center;
-    transition: background .3s ease;
-}
-
-.project-play-card:hover {
-    background:
-        radial-gradient(ellipse at 50% 50%, rgba(67,91,127,.35), transparent 70%),
-        linear-gradient(145deg, #111B2A, #05080E 70%);
-}
-
-.play-button {
-    width: 66px;
-    height: 66px;
-    border: 1px solid rgba(233,224,203,.85);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: var(--cream);
-    background: rgba(11,16,25,.35);
-    transition: transform .3s ease, background .3s ease;
-}
-
-.project-play-card:hover .play-button {
-    transform: scale(1.09);
-    background: rgba(233,224,203,.1);
-}
-
-.play-button svg {
-    width: 17px;
-    height: 17px;
-    margin-left: 3px;
-    fill: currentColor;
-}
-
-.project-meta {
-    padding: 20px 0 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 18px;
-    align-items: flex-start;
-}
-
-.project-number {
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 1.8px;
-    font-size: 9px;
-    margin-bottom: 7px;
-}
-
-.project-meta h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500;
-    font-size: 23px;
-    letter-spacing: -.7px;
-}
-
-.project-meta p {
-    color: var(--text-muted);
-    font-size: 12px;
-    margin-top: 7px;
-    line-height: 1.8;
-}
-
-.project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    white-space: nowrap;
-    text-transform: uppercase;
-    font-size: 9px;
-    letter-spacing: 1.3px;
-    padding-top: 22px;
-    color: var(--text-muted);
-    transition: color .2s ease;
-}
-
-.project-link:hover {
-    color: var(--accent);
-}
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--border);
-    border-left: 1px solid var(--border);
-}
-
-.skill-card {
-    min-height: 160px;
-    padding: 24px;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    transition: background .25s ease;
-}
-
-.skill-card:hover {
-    background: rgba(65,91,130,.12);
-}
-
-.skill-index {
-    font-size: 10px;
-    color: var(--accent);
-    letter-spacing: 1.5px;
-    margin-bottom: 30px;
-}
-
-.skill-card h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 17px;
-    font-weight: 500;
-    margin-bottom: 7px;
-}
-
-.skill-card p {
-    color: var(--text-muted);
-    font-size: 11px;
-    line-height: 1.8;
-}
-
-.experience-list {
-    border-top: 1px solid var(--border);
-}
-
-.experience-item {
-    display: grid;
-    grid-template-columns: 180px 1fr auto;
-    gap: 35px;
-    padding: 30px 0;
-    border-bottom: 1px solid var(--border);
-    align-items: start;
-}
-
-.experience-date {
-    color: var(--text-muted);
-    font-size: 11px;
-    letter-spacing: .5px;
-}
-
-.experience-info h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500;
-    font-size: 22px;
-    margin-bottom: 8px;
-}
-
-.experience-info p {
-    max-width: 600px;
-    color: var(--text-muted);
-    font-size: 12px;
-    line-height: 1.9;
-}
-
-.experience-tag {
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 1.4px;
-    color: var(--accent);
-    border: 1px solid rgba(125,155,203,.35);
-    padding: 6px 9px;
-}
-
-.contact-section {
-    padding: 120px 0 130px;
-    border-top: 1px solid var(--border);
-    background: linear-gradient(135deg, rgba(23,29,40,.3), rgba(7,11,18,.2));
-}
-
-.contact-label {
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    font-size: 10px;
-    margin-bottom: 25px;
-}
-
-.contact-section h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(45px, 9vw, 100px);
-    line-height: .98;
-    letter-spacing: -.07em;
-    font-weight: 500;
-    max-width: 850px;
-}
-
-.contact-section h2 span {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(233,224,203,.7);
-}
-
-.contact-description {
-    max-width: 450px;
-    color: var(--text-muted);
-    font-size: 13px;
-    line-height: 1.9;
-    margin: 25px 0 30px;
-}
-
-.contact-links {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-.contact-links a {
-    font-size: 11px;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    padding-bottom: 5px;
-    border-bottom: 1px solid var(--accent-soft);
-    transition: color .2s ease, border-color .2s ease;
-}
-
-.contact-links a:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-}
-
+.contact-button:hover {background:#14160e;color:var(--lime)}
 footer {
-    width: min(1200px, calc(100% - 48px));
-    margin: auto;
-    min-height: 95px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    border-top: 1px solid var(--border);
-    color: var(--text-muted);
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+  padding:25px 0;
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font:10px "DM Mono",monospace;
 }
 
-.footer-logo {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 13px;
-    color: var(--text);
-    font-weight: 700;
+/* ALBUM DETAIL */
+.album-view {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:var(--bg);
+  overflow-y:auto;
+  display:none;
 }
+.album-view.open {display:block}
+.album-view-head {
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:rgba(16,17,22,.93);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+.album-view-nav {
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.back-btn {
+  background:none;
+  border:1px solid var(--line);
+  border-radius:30px;
+  color:var(--ink);
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:11px;
+}
+.back-btn:hover {border-color:var(--lime);color:var(--lime)}
+.album-view-content {padding:70px 0 100px}
+.album-view-title {
+  font-size:clamp(55px,10vw,115px);
+  letter-spacing:-.1em;
+  line-height:.9;
+  margin:15px 0;
+}
+.album-view-title.lime {color:var(--lime)}
+.album-view-title.orange {color:var(--orange)}
+.album-view-desc {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:45px;
+}
+.video-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.video-card {
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:10px;
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:.2s;
+}
+.video-card:hover {
+  border-color:var(--lime);
+  transform:translateY(-4px);
+}
+.video-thumb {
+  aspect-ratio:9/16;
+  background:#252831;
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+.video-thumb:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,rgba(214,243,106,.13),transparent 45%,rgba(255,128,94,.12));
+}
+.play {
+  width:48px;height:48px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  padding-left:3px;
+  font-size:15px;
+  position:relative;
+}
+.video-card:hover .play {
+  background:var(--lime);
+  border-color:var(--lime);
+  color:#111;
+}
+.video-meta {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  padding:14px 3px 5px;
+  align-items:center;
+}
+.video-title {font-size:12px;font-weight:700}
+.video-number {color:var(--muted);font:9px "DM Mono",monospace}
 
+/* VIDEO PLAYER */
+.player-modal {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:none;
+  background:rgba(0,0,0,.94);
+  padding:25px;
+  align-items:center;
+  justify-content:center;
+}
+.player-modal.open {display:flex}
+.player-shell {
+  width:min(420px,100%);
+  max-height:90vh;
+  position:relative;
+}
+.player-frame {
+  width:100%;
+  aspect-ratio:9/16;
+  background:#000;
+}
+.player-frame iframe {
+  width:100%;
+  height:100%;
+  border:0;
+}
+.player-close {
+  position:absolute;
+  right:-8px;
+  top:-48px;
+  width:38px;
+  height:38px;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:50%;
+  color:white;
+  background:#17191f;
+  cursor:pointer;
+  font-size:22px;
+}
 .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity .8s ease, transform .8s ease;
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .7s,transform .7s;
 }
+.reveal.visible {opacity:1;transform:none}
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+/* RESPONSIVE */
+@media(max-width:800px) {
+  .hero {grid-template-columns:1fr;padding:75px 0 65px;gap:10px}
+  .hero-art {min-height:310px}
+  .orbit {width:290px}
+  .about-grid {grid-template-columns:1fr;gap:30px}
+  .skills {grid-template-columns:repeat(2,1fr)}
+  .video-grid {grid-template-columns:repeat(2,1fr)}
+  .contact-row {align-items:start;flex-direction:column}
 }
-
-.intro-screen {
-    position: fixed;
-    inset: 0;
-    background: var(--bg-deep);
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    transition: opacity .8s ease, visibility .8s ease;
+@media(max-width:560px) {
+  .wrap {width:calc(100% - 34px)}
+  .topbar {height:66px}
+  .nav {gap:14px;font-size:10px}
+  .nav a:nth-child(2),.nav a:nth-child(3) {display:none}
+  .hero {padding:70px 0 65px}
+  h1 {font-size:clamp(60px,17vw,88px)}
+  .hero-desc {font-size:13px}
+  .hero-art {min-height:270px}
+  .orbit {width:250px}
+  section {padding:78px 0}
+  .section-head {align-items:start;flex-direction:column;margin-bottom:28px}
+  .album-grid {grid-template-columns:1fr}
+  .album {min-height:330px;padding:23px}
+  .album-word {font-size:90px}
+  .skills {grid-template-columns:1fr 1fr}
+  .skill {padding:18px 14px;min-height:120px}
+  .video-grid {gap:9px}
+  .video-card {padding:7px}
+  .video-title {font-size:11px}
+  .album-view-content {padding:48px 0 70px}
+  footer {gap:15px;flex-direction:column}
+  .player-modal {padding:15px}
 }
-
-.intro-screen.hide {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.intro-mark {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(34px, 7vw, 70px);
-    font-weight: 600;
-    letter-spacing: -.06em;
-    color: var(--text);
-    overflow: hidden;
-}
-
-.intro-mark span {
-    display: inline-block;
-    animation: introRise .8s both;
-}
-
-.intro-subtitle {
-    margin-top: 13px;
-    color: var(--accent);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 5px;
-    animation: introFade 1s .35s both;
-}
-
-.intro-line {
-    width: 100px;
-    height: 1px;
-    background: var(--accent);
-    margin-top: 25px;
-    transform-origin: left;
-    animation: introLine 1s .2s both;
-}
-
-@keyframes introRise {
-    from { transform: translateY(110%); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes introFade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes introLine {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-}
-
-.cursor-dot, .cursor-ring {
-    position: fixed;
-    pointer-events: none;
-    z-index: 9998;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.cursor-dot {
-    width: 5px;
-    height: 5px;
-    background: var(--text);
-}
-
-.cursor-ring {
-    width: 30px;
-    height: 30px;
-    border: 1px solid rgba(125,155,203,.65);
-    transition: width .2s ease, height .2s ease, border-color .2s ease;
-}
-
-.cursor-ring.hover {
-    width: 45px;
-    height: 45px;
-    border-color: var(--text);
-}
-
-.video-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 10001;
-    background: rgba(3,6,11,.94);
-    backdrop-filter: blur(14px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 30px;
-}
-
-.video-modal.open {
-    display: flex;
-}
-
-.video-modal-inner {
-    width: min(1000px, 100%);
-    position: relative;
-}
-
-.video-modal-close {
-    position: absolute;
-    right: 0;
-    top: -48px;
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--border);
-    background: rgba(23,29,40,.9);
-    color: var(--text);
-    cursor: pointer;
-    font-size: 24px;
-    line-height: 1;
-    transition: background .2s ease;
-}
-
-.video-modal-close:hover {
-    background: var(--accent-soft);
-}
-
-.video-frame-wrap {
-    aspect-ratio: 16 / 9;
-    background: #000;
-    border: 1px solid var(--border);
-}
-
-.video-frame-wrap iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-@media (pointer: coarse) {
-    .cursor-dot, .cursor-ring {
-        display: none;
-    }
-}
-
-@media (max-width: 800px) {
-    .nav-links {
-        gap: 18px;
-    }
-
-    .nav-links a {
-        font-size: 9px;
-        letter-spacing: 1px;
-    }
-
-    .hero {
-        min-height: 590px;
-        padding: 90px 0 110px;
-    }
-
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .experience-item {
-        grid-template-columns: 130px 1fr;
-        gap: 20px;
-    }
-
-    .experience-tag {
-        grid-column: 2;
-        justify-self: start;
-    }
-}
-
-@media (max-width: 560px) {
-    .container, nav, footer {
-        width: calc(100% - 36px);
-    }
-
-    nav {
-        height: 74px;
-    }
-
-    .nav-logo {
-        font-size: 16px;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 73px;
-        left: 0;
-        right: 0;
-        padding: 20px;
-        background: rgba(11,16,25,.98);
-        border: 1px solid var(--border);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 22px;
-        z-index: 100;
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .hero {
-        min-height: 560px;
-        padding: 85px 0 100px;
-    }
-
-    .hero h1 {
-        font-size: clamp(50px, 15vw, 76px);
-    }
-
-    .hero-description {
-        font-size: 13px;
-    }
-
-    .section {
-        padding: 80px 0;
-    }
-
-    .section-heading {
-        display: block;
-        margin-bottom: 35px;
-    }
-
-    .section-heading p {
-        margin-top: 18px;
-    }
-
-    .project-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .project-meta h3 {
-        font-size: 20px;
-    }
-
-    .play-button {
-        width: 58px;
-        height: 58px;
-    }
-
-    .skills-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .skill-card {
-        min-height: 145px;
-        padding: 17px;
-    }
-
-    .skill-card h3 {
-        font-size: 15px;
-    }
-
-    .experience-item {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 25px 0;
-    }
-
-    .experience-tag {
-        grid-column: 1;
-    }
-
-    .contact-section {
-        padding: 90px 0;
-    }
-
-    footer {
-        min-height: 85px;
-        flex-wrap: wrap;
-        padding: 22px 0;
-    }
-
-    .video-modal {
-        padding: 15px;
-    }
-
-    .video-modal-close {
-        top: -43px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-    }
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="intro-screen" id="introScreen">
-    <div class="intro-mark"><span>MANISH BARMA</span></div>
-    <div class="intro-subtitle">Video Editor</div>
-    <div class="intro-line"></div>
-</div>
-
-<div id="particles"></div>
-<div class="ambient ambient-one"></div>
-<div class="ambient ambient-two"></div>
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<nav>
-    <a href="#home" class="nav-logo">MANISH<span>.</span>BARMA</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">MENU</button>
-    <div class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-    </div>
-</nav>
+<header class="wrap topbar">
+  <a class="brand" href="#">MANISH<span>.</span>BARMA</a>
+  <nav class="nav">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a class="contact-link" href="#contact">Let's talk ↗</a>
+  </nav>
+</header>
 
 <main>
-    <section class="hero container" id="home">
-        <div class="hero-content">
-            <div class="eyebrow">Kathmandu, Nepal · Available for work</div>
-            <h1>
-                <span>MANISH</span>
-                <span class="outline">BARMA</span>
-            </h1>
-            <div class="hero-bottom">
-                <a class="button-primary" href="mailto:manishbarma89@gmail.com?subject=Video%20editing%20inquiry">Let’s work together <span>↗</span></a>
-                <a class="button-secondary" href="#projects">Explore my work <span>↓</span></a>
-            </div>
-            <p class="hero-description">
-                I’m a Video Editor focused on cinematic storytelling, color grading,
-                pacing, and visual rhythm. I create thoughtful edits that bring footage
-                to life through mood, movement, and sound.
-            </p>
-        </div>
-        <div class="scroll-indicator"><span class="scroll-line"></span> Scroll to explore</div>
-    </section>
 
-    <section class="section" id="about">
-        <div class="container">
-            <div class="section-heading reveal">
-                <div>
-                    <div class="section-number">01 / ABOUT</div>
-                    <h2>A little about me.</h2>
-                </div>
-                <p>Finding the right feeling, frame by frame.</p>
-            </div>
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">Video editor · Kathmandu, Nepal</div>
+    <h1>Stories<br>in <span class="serif">motion.</span></h1>
+    <p class="hero-desc">
+      I’m Manish — a video editor focused on cinematic storytelling,
+      thoughtful pacing and visuals that make people feel something.
+    </p>
+    <div class="hero-actions">
+      <a class="pill" href="#work">Explore my work <span>↘</span></a>
+      <a class="text-link" href="#about">A little about me</a>
+    </div>
+  </div>
 
-            <div class="about-grid">
-                <p class="about-copy reveal">
-                    I’m <strong>Manish Barma</strong>, a Video Editor who enjoys
-                    turning raw footage into <strong>cinematic stories</strong>.
-                    <span class="muted">From pacing and color to sound and atmosphere,
-                    I focus on the details that make an edit feel intentional.</span>
-                </p>
+  <div class="hero-art">
+    <div class="orbit">
+      <span class="orbit-label one">CUT · COLOR · STORY</span>
+      <div class="orbit-core">MB</div>
+      <span class="orbit-label two">VISUAL LANGUAGE / 01</span>
+    </div>
+    <div class="availability"><span class="dot"></span> Open to selected projects</div>
+  </div>
+</section>
 
-                <div class="about-details reveal">
-                    <div class="detail-item">
-                        <span class="detail-label">Based in</span>
-                        <span class="detail-value">Kathmandu, Nepal</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Main tool</span>
-                        <span class="detail-value">DaVinci Resolve</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Focus</span>
-                        <span class="detail-value">Cinematic Editing</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Approach</span>
-                        <span class="detail-value">Story & Rhythm</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="marquee">
+  <div class="marquee-track">
+    STORYTELLING <b>✳</b> EDITING <b>✳</b> COLOR <b>✳</b>
+    RHYTHM <b>✳</b> MOTION <b>✳</b> STORYTELLING <b>✳</b>
+    EDITING <b>✳</b> COLOR <b>✳</b> RHYTHM <b>✳</b> MOTION <b>✳</b>
+  </div>
+</div>
 
-    <section class="section" id="projects">
-        <div class="container">
-            <div class="section-heading reveal">
-                <div>
-                    <div class="section-number">02 / SELECTED WORK</div>
-                    <h2>Projects.</h2>
-                </div>
-                <p>A selection of video work, built around story, pacing, and mood.</p>
-            </div>
+<section class="wrap" id="work">
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">01 / Selected projects</div>
+      <h2>Work, in focus.</h2>
+    </div>
+    <p class="section-note">
+      A collection of stories, brands and details brought together
+      through the edit. Select a project to explore.
+    </p>
+  </div>
 
-            <div class="project-grid">
-                <article class="project-card reveal">
-                    <div class="project-media">
-                        <button class="project-play-card" type="button" data-vimeo="1233418603" data-title="Episode 2" aria-label="Play Episode 2">
-                            <span class="play-button">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                            </span>
-                        </button>
-                    </div>
-                    <div class="project-meta">
-                        <div>
-                            <div class="project-number">Project 01 / Video</div>
-                            <h3>Episode 2</h3>
-                            <p>Video editing and visual storytelling.</p>
-                        </div>
-                        <a class="project-link" href="https://vimeo.com/1233418603" target="_blank" rel="noopener noreferrer">View details ↗</a>
-                    </div>
-                </article>
+  <div class="album-grid">
 
-                <article class="project-card reveal">
-                    <div class="project-media">
-                        <button class="project-play-card" type="button" data-vimeo="1233413065" data-title="LVD Clothing Brand Video" aria-label="Play LVD Clothing Brand Video">
-                            <span class="play-button">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                            </span>
-                        </button>
-                    </div>
-                    <div class="project-meta">
-                        <div>
-                            <div class="project-number">Project 02 / Brand Film</div>
-                            <h3>LVD Clothing Brand Video</h3>
-                            <p>A brand-focused edit with an emphasis on mood and visual rhythm.</p>
-                        </div>
-                        <a class="project-link" href="https://vimeo.com/1233413065" target="_blank" rel="noopener noreferrer">View details ↗</a>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
+    <button class="album lvd reveal" data-album="lvd">
+      <div class="album-top">
+        <span class="album-index">PROJECT 001 / FASHION</span>
+        <span class="album-arrow">↗</span>
+      </div>
+      <div>
+        <div class="album-word">LVD</div>
+        <div class="album-sub">Fashion films · Brand storytelling</div>
+      </div>
+      <div class="album-bottom">
+        <span class="album-count">04 FILMS</span>
+        <span class="album-index">OPEN COLLECTION ↗</span>
+      </div>
+    </button>
 
-    <section class="section" id="skills">
-        <div class="container">
-            <div class="section-heading reveal">
-                <div>
-                    <div class="section-number">03 / WHAT I DO</div>
-                    <h2>Skills.</h2>
-                </div>
-                <p>The creative and technical details that shape every edit.</p>
-            </div>
+    <button class="album five10 reveal" data-album="five10">
+      <div class="album-top">
+        <span class="album-index">PROJECT 002 / HOSPITALITY</span>
+        <span class="album-arrow">↗</span>
+      </div>
+      <div>
+        <div class="album-word five">FIVE10</div>
+        <div class="album-sub">Café film · Atmosphere & moments</div>
+      </div>
+      <div class="album-bottom">
+        <span class="album-count">01 FILM</span>
+        <span class="album-index">OPEN COLLECTION ↗</span>
+      </div>
+    </button>
 
-            <div class="skills-grid reveal">
-                <div class="skill-card">
-                    <div class="skill-index">01</div>
-                    <h3>Cinematic Editing</h3>
-                    <p>Pacing, rhythm, transitions, and story structure.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-index">02</div>
-                    <h3>Color Grading</h3>
-                    <p>Building atmosphere through tone and color.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-index">03</div>
-                    <h3>Sound Design</h3>
-                    <p>Music, ambience, and details that support the story.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-index">04</div>
-                    <h3>Motion Graphics</h3>
-                    <p>Clean titles and basic motion design.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  </div>
+</section>
 
-    <section class="section" id="experience">
-        <div class="container">
-            <div class="section-heading reveal">
-                <div>
-                    <div class="section-number">04 / EXPERIENCE</div>
-                    <h2>Experience.</h2>
-                </div>
-                <p>Building skills through hands-on editing and creative projects.</p>
-            </div>
+<section class="wrap" id="about">
+  <div class="eyebrow">02 / The editor</div>
+  <div class="about-grid reveal">
+    <div><div class="eyebrow">A point of view</div></div>
+    <div>
+      <p class="about-big">
+        Good editing is more than putting clips together.
+        It’s finding the <em>feeling</em> between the frames.
+      </p>
+      <p class="about-copy">
+        I’m Manish Barma, a Kathmandu-based video editor.
+        I enjoy shaping raw footage into clear, engaging stories —
+        from pacing and sound to color and visual flow.
+        My approach leans cinematic, with attention to the small
+        details that make a film feel intentional.
+      </p>
+    </div>
+  </div>
+</section>
 
-            <div class="experience-list reveal">
-                <div class="experience-item">
-                    <div class="experience-date">Present</div>
-                    <div class="experience-info">
-                        <h3>Video Editor</h3>
-                        <p>Working on cinematic edits, color grading, pacing, sound, and storytelling while continuing to develop my editing workflow and creative style.</p>
-                    </div>
-                    <div class="experience-tag">Video Editing</div>
-                </div>
-                <div class="experience-item">
-                    <div class="experience-date">Creative Practice</div>
-                    <div class="experience-info">
-                        <h3>Personal Projects</h3>
-                        <p>Practicing through travel videos, brand-focused edits, and short-form visual stories, with a focus on mood, rhythm, and detail.</p>
-                    </div>
-                    <div class="experience-tag">Projects</div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="wrap" id="skills">
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">03 / What I do</div>
+      <h2>The craft.</h2>
+    </div>
+    <p class="section-note">
+      A focused toolkit for building a strong visual story,
+      from the first cut to the final frame.
+    </p>
+  </div>
 
-    <section class="contact-section" id="contact">
-        <div class="container reveal">
-            <div class="contact-label">05 / CONTACT</div>
-            <h2>Have a story<br>to <span>tell?</span></h2>
-            <p class="contact-description">
-                Have a video project, a story to tell, or an idea you want to bring to life?
-                I’m open to editing opportunities and creative collaborations. Let’s talk.
-            </p>
-            <div class="contact-links">
-                <a href="mailto:manishbarma89@gmail.com?subject=Video%20editing%20inquiry">Email me ↗</a>
-                <a href="https://www.instagram.com/lb_manish_4/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            </div>
-        </div>
-    </section>
+  <div class="skills reveal">
+    <div class="skill">
+      <span class="skill-num">01</span>
+      <h3>Video Editing</h3>
+      <p>Pacing, structure and storytelling.</p>
+    </div>
+    <div class="skill">
+      <span class="skill-num">02</span>
+      <h3>Color Grading</h3>
+      <p>Creating tone, mood and consistency.</p>
+    </div>
+    <div class="skill">
+      <span class="skill-num">03</span>
+      <h3>Sound Design</h3>
+      <p>Building atmosphere and rhythm.</p>
+    </div>
+    <div class="skill">
+      <span class="skill-num">04</span>
+      <h3>Motion Graphics</h3>
+      <p>Clean titles and simple animations.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-row">
+    <div>
+      <div class="eyebrow">04 / Have a project in mind?</div>
+      <h2>Let's make<br><em>something move.</em></h2>
+    </div>
+    <a class="contact-button"
+       href="https://instagram.com/lb_manish_4"
+       target="_blank" rel="noopener noreferrer">
+      Contact me on Instagram ↗
+    </a>
+  </div>
+</section>
+
 </main>
 
-<footer>
-    <a href="#home" class="footer-logo">MANISH BARMA</a>
-    <span>VIDEO EDITOR</span>
-    <span>© <span id="year"></span> · Kathmandu, Nepal</span>
+<footer class="wrap">
+  <span>© <span id="year"></span> MANISH BARMA</span>
+  <span>VIDEO EDITOR · KATHMANDU, NEPAL</span>
+  <a href="#">BACK TO TOP ↑</a>
 </footer>
 
-<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
-    <div class="video-modal-inner">
-        <button class="video-modal-close" id="videoModalClose" type="button" aria-label="Close video">×</button>
-        <div class="video-frame-wrap">
-            <iframe id="videoFrame" src="" title="Vimeo video player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        </div>
+<!-- ALBUM COLLECTION VIEW -->
+<div class="album-view" id="albumView" aria-hidden="true">
+  <div class="album-view-head">
+    <div class="wrap album-view-nav">
+      <a class="brand" href="#">MANISH<span>.</span>BARMA</a>
+      <button class="back-btn" id="backBtn">← Back to projects</button>
     </div>
+  </div>
+
+  <div class="wrap album-view-content">
+    <div class="eyebrow" id="albumKicker">PROJECT COLLECTION</div>
+    <h2 class="album-view-title lime" id="albumTitle">LVD</h2>
+    <p class="album-view-desc" id="albumDesc"></p>
+    <div class="video-grid" id="videoGrid"></div>
+  </div>
+</div>
+
+<!-- VIDEO PLAYER -->
+<div class="player-modal" id="playerModal" role="dialog"
+     aria-modal="true" aria-label="Video player">
+  <div class="player-shell">
+    <button class="player-close" id="playerClose" aria-label="Close video">×</button>
+    <div class="player-frame" id="playerFrame"></div>
+  </div>
 </div>
 
 <script>
-(function () {
-    const intro = document.getElementById('introScreen');
+const collections = {
+  lvd: {
+    title: "LVD",
+    kicker: "PROJECT 001 / FASHION",
+    desc: "Fashion films · Brand storytelling",
+    theme: "lime",
+    videos: [
+      {title:"32", id:"1233413065"},
+      {title:"Default", id:"1257508530"},
+      {title:"Selvedge", id:"1254494721"},
+      {title:"Pilling", id:"1254494673"}
+    ]
+  },
 
-    window.addEventListener('load', function () {
-        setTimeout(function () {
-            if (intro) intro.classList.add('hide');
-        }, 1300);
+  five10: {
+    title: "FIVE10",
+    kicker: "PROJECT 002 / HOSPITALITY",
+    desc: "Café film · Atmosphere & moments",
+    theme: "orange",
+    videos: [
+      {title:"Episode 2", id:"1233418603"}
+    ]
+  }
+};
+
+const albumView = document.getElementById("albumView");
+const albumTitle = document.getElementById("albumTitle");
+const albumKicker = document.getElementById("albumKicker");
+const albumDesc = document.getElementById("albumDesc");
+const videoGrid = document.getElementById("videoGrid");
+const playerModal = document.getElementById("playerModal");
+const playerFrame = document.getElementById("playerFrame");
+
+function openAlbum(key) {
+  const collection = collections[key];
+
+  albumTitle.textContent = collection.title;
+  albumTitle.className = "album-view-title " + collection.theme;
+  albumKicker.textContent = collection.kicker;
+  albumDesc.textContent = collection.desc;
+
+  videoGrid.innerHTML = "";
+
+  collection.videos.forEach((video,index) => {
+    const card = document.createElement("button");
+    card.className = "video-card";
+    card.type = "button";
+
+    card.innerHTML = `
+      <div class="video-thumb">
+        <span class="play">▶</span>
+      </div>
+      <div class="video-meta">
+        <span class="video-title"></span>
+        <span class="video-number"></span>
+      </div>
+    `;
+
+    card.querySelector(".video-title").textContent = video.title;
+    card.querySelector(".video-number").textContent =
+      String(index + 1).padStart(2,"0");
+
+    card.addEventListener("click", () => {
+      openPlayer(video.id,video.title);
     });
 
-    // Floating background particles
-    const particleContainer = document.getElementById('particles');
+    videoGrid.appendChild(card);
+  });
 
-    if (particleContainer) {
-        for (let i = 0; i < 36; i++) {
-            const particle = document.createElement('span');
-            particle.className = 'particle';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDuration = (12 + Math.random() * 22) + 's';
-            particle.style.animationDelay = (-Math.random() * 25) + 's';
-            particle.style.opacity = (0.15 + Math.random() * 0.4).toString();
-            particleContainer.appendChild(particle);
-        }
+  albumView.classList.add("open");
+  albumView.setAttribute("aria-hidden","false");
+  document.body.classList.add("locked");
+  albumView.scrollTop = 0;
+
+  history.replaceState(null,"","#"+key);
+}
+
+function closeAlbum() {
+  albumView.classList.remove("open");
+  albumView.setAttribute("aria-hidden","true");
+  document.body.classList.remove("locked");
+  history.replaceState(null,"",location.pathname+location.search);
+}
+
+function openPlayer(id,title) {
+  playerFrame.innerHTML = "";
+
+  const iframe = document.createElement("iframe");
+  iframe.src =
+    `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1&title=0&byline=0&portrait=0&badge=0&autopause=0&dnt=1`;
+
+  iframe.title = title + " — Vimeo video";
+  iframe.allow = "autoplay; fullscreen; picture-in-picture";
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+  playerFrame.appendChild(iframe);
+  playerModal.classList.add("open");
+  document.body.classList.add("locked");
+}
+
+function closePlayer() {
+  playerModal.classList.remove("open");
+  playerFrame.innerHTML = "";
+
+  if (!albumView.classList.contains("open")) {
+    document.body.classList.remove("locked");
+  }
+}
+
+document.querySelectorAll("[data-album]").forEach(button => {
+  button.addEventListener("click", () => {
+    openAlbum(button.dataset.album);
+  });
+});
+
+document.getElementById("backBtn").addEventListener("click",closeAlbum);
+document.getElementById("playerClose").addEventListener("click",closePlayer);
+
+playerModal.addEventListener("click",event => {
+  if (event.target === playerModal) closePlayer();
+});
+
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape") {
+    if (playerModal.classList.contains("open")) {
+      closePlayer();
+    } else if (albumView.classList.contains("open")) {
+      closeAlbum();
     }
+  }
+});
 
-    // Reveal sections as they enter the viewport
-    const revealItems = document.querySelectorAll('.reveal');
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
-
-        revealItems.forEach(function (item) {
-            observer.observe(item);
-        });
-    } else {
-        revealItems.forEach(function (item) {
-            item.classList.add('visible');
-        });
+/* Scroll reveal animation */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
     }
+  });
+},{threshold:.12});
 
-    // Mobile navigation
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', function () {
-            const isOpen = navLinks.classList.toggle('open');
-            menuToggle.setAttribute('aria-expanded', String(isOpen));
-        });
-
-        navLinks.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () {
-                navLinks.classList.remove('open');
-                menuToggle.setAttribute('aria-expanded', 'false');
-            });
-        });
-    }
-
-    // Vimeo video popup
-    const modal = document.getElementById('videoModal');
-    const frame = document.getElementById('videoFrame');
-    const closeButton = document.getElementById('videoModalClose');
-
-    function closeVideo() {
-        if (!modal || !frame) return;
-        modal.classList.remove('open');
-        frame.src = '';
-        document.body.style.overflow = '';
-    }
-
-    document.querySelectorAll('[data-vimeo]').forEach(function (button) {
-        button.addEventListener('click', function () {
-            const id = button.getAttribute('data-vimeo');
-            if (!id || !modal || !frame) return;
-
-            frame.src = 'https://player.vimeo.com/video/' +
-                encodeURIComponent(id) +
-                '?autoplay=1&title=0&byline=0&portrait=0';
-
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden';
-            if (closeButton) closeButton.focus();
-        });
-    });
-
-    if (closeButton) {
-        closeButton.addEventListener('click', closeVideo);
-    }
-
-    if (modal) {
-        modal.addEventListener('click', function (event) {
-            if (event.target === modal) closeVideo();
-        });
-    }
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') closeVideo();
-    });
-
-    // Custom cursor on devices with a mouse
-    const cursorDot = document.getElementById('cursorDot');
-    const cursorRing = document.getElementById('cursorRing');
-
-    if (window.matchMedia('(pointer: fine)').matches && cursorDot && cursorRing) {
-        document.addEventListener('mousemove', function (event) {
-            cursorDot.style.left = event.clientX + 'px';
-            cursorDot.style.top = event.clientY + 'px';
-            cursorRing.style.left = event.clientX + 'px';
-            cursorRing.style.top = event.clientY + 'px';
-        });
-
-        document.querySelectorAll('a, button').forEach(function (element) {
-            element.addEventListener('mouseenter', function () {
-                cursorRing.classList.add('hover');
-            });
-            element.addEventListener('mouseleave', function () {
-                cursorRing.classList.remove('hover');
-            });
-        });
-    }
-
-    // Automatically update footer year
-    const year = document.getElementById('year');
-    if (year) year.textContent = new Date().getFullYear();
-})();
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
 </script>
 
 </body>
